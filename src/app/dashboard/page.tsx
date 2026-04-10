@@ -10,7 +10,6 @@ import {
     FileText,
     Trash2,
     Clock,
-    ArrowLeft,
     LogOut,
     Pencil,
     Search,

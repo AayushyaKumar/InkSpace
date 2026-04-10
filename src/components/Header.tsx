@@ -9,11 +9,8 @@ import {
     FolderOpen,
     LogIn,
     LogOut,
-    User as UserIcon,
     FileText,
     Download,
-    Menu,
-    X,
 } from "lucide-react";
 import AuthModal from "./AuthModal";
 
@@ -31,7 +28,6 @@ export default function Header() {
         documentId,
         setDocumentId,
         elements,
-        setElements,
         isDirty,
         setIsDirty,
     } = useCanvasStore();
