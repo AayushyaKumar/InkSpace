@@ -1,0 +1,36 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request: # Automatically runs on all pull requests targeting main
+    branches: [ "main" ]
+
+jobs:
+  build_and_lint:
+    name: Code Quality Checks (Lint & Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm' # Automatically caches NPM dependencies to speed up runs
+
+      - name: Install Dependencies
+        run: npm ci # 'ci' is faster and more reliable for automated environments than 'install'
+
+      - name: Run ESLint
+        run: npm run lint
+
+      # Running a Next.js build also executes the TypeScript compiler, 
+      # so this step catches both build errors and TypeScript type errors.
+      - name: Build & Type Check
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

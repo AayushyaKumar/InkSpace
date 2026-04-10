@@ -14,6 +14,36 @@ interface TextEditState {
     canvasY: number;
 }
 
+// Grid drawing helper
+function drawGrid(
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    currentZoom: number,
+    offset: Point
+) {
+    const gridSize = 30 * currentZoom;
+    const offsetX = (offset.x * currentZoom) % gridSize;
+    const offsetY = (offset.y * currentZoom) % gridSize;
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+    ctx.lineWidth = 0.5;
+
+    for (let x = offsetX; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+    }
+
+    for (let y = offsetY; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+    }
+}
+
 export default function Canvas() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -103,35 +133,7 @@ export default function Canvas() {
         return () => window.removeEventListener("resize", handleResize);
     }, [redraw]);
 
-    // Grid drawing
-    function drawGrid(
-        ctx: CanvasRenderingContext2D,
-        width: number,
-        height: number,
-        currentZoom: number,
-        offset: Point
-    ) {
-        const gridSize = 30 * currentZoom;
-        const offsetX = (offset.x * currentZoom) % gridSize;
-        const offsetY = (offset.y * currentZoom) % gridSize;
 
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
-        ctx.lineWidth = 0.5;
-
-        for (let x = offsetX; x < width; x += gridSize) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, height);
-            ctx.stroke();
-        }
-
-        for (let y = offsetY; y < height; y += gridSize) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(width, y);
-            ctx.stroke();
-        }
-    }
 
     // Commit text from the inline editor
     const commitText = useCallback(
